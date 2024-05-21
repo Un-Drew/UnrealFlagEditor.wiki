@@ -1,1 +1,1 @@
-Welcome to the UnrealFlagEditor wiki!
+Welcome to the UnrealFlagEditor wiki! A place that mainly consists of information related to things outside the main interface, such as the tool's [Headless Mode](https://github.com/Un-Drew/UnrealFlagEditor/wiki/Headless-Mode).
