@@ -55,7 +55,7 @@ Great, so now we have an instruction file, but now we need to run it! In order t
 Some\Path\UnrealFlagEditor.exe -HeadlessInstructions Some\Path\MyInstrFile.xml -Package Some\Path\MyPackage.u
 ```
 
-You can also run it it a `*.bat` file, like this:
+You can also run it in a `*.bat` file, like this:
 ```bat
 Some\Path\UnrealFlagEditor.exe -HeadlessInstructions Some\Path\MyInstrFile.xml -Package Some\Path\MyPackage.u
 
