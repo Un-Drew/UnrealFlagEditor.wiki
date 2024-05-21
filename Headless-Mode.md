@@ -21,7 +21,7 @@ First you'll need an instruction file, in order to specify which flags to edit, 
 
 ...where:
 - Each `<Object>` tag allows you to open an object to edit its flags. The value in `ObjectPath=` should be an object reference path, similar to how the Unreal editor would export them, e.g.: `StructProperty'Actor.Rotation'`.
-- Each `<Flag>` tag allows you to change the value of a flag. The value in `Name=` should be a flag property identifier; which you can obtain by simply right-clicking the checkbox in the interface:
+- Each `<Flag>` tag allows you to change the value of a flag. The value in `Name=` should be a flag property identifier, which you can obtain by simply right-clicking the checkbox in the interface:
 
 ![image](https://github.com/Un-Drew/UnrealFlagEditor/assets/69184314/1b38eca1-ab68-4ba9-b337-e8756a25204a)
 - It doesn't matter which file extension you use, as long as it's a plain text file with this format.
@@ -61,9 +61,10 @@ Some\Path\UnrealFlagEditor.exe -HeadlessInstructions Some\Path\MyInstrFile.xml -
 
 @echo off
 
+:: Display whether the last command was successful or not. 0 - successful, Anything else - error
 echo.
 if %ERRORLEVEL% NEQ 0 (
-	echo The tool was unsuccessful...
+	echo The tool was not successful...
 ) else (
 	echo The tool was successful!
 )
