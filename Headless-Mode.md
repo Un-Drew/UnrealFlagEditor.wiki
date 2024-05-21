@@ -20,11 +20,11 @@ First you'll need an instruction file, in order to specify which flags to edit, 
 ```
 
 ...where:
-- Each `<Object>` tag allows you to open an object to edit its flags. The value in `ObjectPath=` should be an object reference path, similar to how the Unreal editor would export them, e.g.: `StructProperty'Actor.Rotation'`.
-- Each `<Flag>` tag allows you to change the value of a flag. The value in `Name=` should be a flag property identifier, which you can obtain by simply right-clicking the checkbox in the interface:
+- Each `<Object>` tag allows you to open an object to edit its flags. The value in `ObjectPath=` should be an object reference path, similar to how the Unreal editor would export one, e.g.: `StructProperty'Actor.Rotation'`.
+- Each `<Flag>` tag allows you to change the value of a flag. The value in `Name=` should be a flag property identifier, which you can obtain by simply right-clicking the checkbox in the tool's interface:
 
 ![image](https://github.com/Un-Drew/UnrealFlagEditor/assets/69184314/1b38eca1-ab68-4ba9-b337-e8756a25204a)
-- It doesn't matter which file extension you use, as long as it's a plain text file with this format.
+- It doesn't matter which file extension you use for the instruction file, as long as it's a plain text file with this format.
 
 ### Example 1 - Add the **config** flag to the `Actor.bCollideWorld` property:
 ```xml
@@ -47,15 +47,15 @@ First you'll need an instruction file, in order to specify which flags to edit, 
   </Object>
 </HeadlessInstructions>
 ```
-Note how the `ObjectPath=` here doesn't include a type cast, which is supported in most situations.
+Note how the `ObjectPath=` here doesn't include a type cast, which is supported in most situations (unless there's an ambiguity).
 
 # Running an instruction file
-Great, so now we have an instruction file, but now we need to run it! In order to start the tool in Headless mode, you need to pass the instruction file via an argument:
+Great, so we have an instruction file, but now we need to run it! In order to start the tool in Headless mode, you need to pass the instruction file via an argument in a command terminal:
 ```bat
 Some\Path\UnrealFlagEditor.exe -HeadlessInstructions Some\Path\MyInstrFile.xml -Package Some\Path\MyPackage.u
 ```
 
-You can also run it in a `*.bat` file, like this:
+You can also put it in a `*.bat` file, so you can run it later, and chain it with other commands:
 ```bat
 Some\Path\UnrealFlagEditor.exe -HeadlessInstructions Some\Path\MyInstrFile.xml -Package Some\Path\MyPackage.u
 
