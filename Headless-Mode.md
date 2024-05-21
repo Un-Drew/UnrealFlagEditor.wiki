@@ -22,6 +22,7 @@ First you'll need an instruction file, in order to specify which flags to edit, 
 ...where:
 - Each `<Object>` tag allows you to open an object to edit its flags. The value in `ObjectPath=` is an object reference path, similar to how the Unreal editor would export them, e.g.: `StructProperty'Actor.Rotation'`.
 - Each `<Flag>` tag allows you to change the value of a flag. The value in `Name=` is an internal app identifier of a flag property, which you can see a full list of [here](https://github.com/Un-Drew/UnrealFlagEditor/wiki/Headless-Mode#a-list-of-flag-identifiers).
+- It doesn't matter which file extension you use, as long as it's a plain text file with this format.
 
 ### Example 1 - Add the **config** flag to the `Actor.bCollideWorld` property:
 ```xml
@@ -47,7 +48,26 @@ First you'll need an instruction file, in order to specify which flags to edit, 
 Note how the `ObjectPath=` here doesn't include a type cast, which is supported in most situations.
 
 # Running an instruction file
-***TODO...***
+Great, so now we have an instruction file, but now we need to run it! In order to start the tool in Headless mode, you need to pass the instruction file via an argument:
+```bat
+Some\Path\UnrealFlagEditor.exe -HeadlessInstructions Some\Path\MyInstrFile.xml -Package Some\Path\MyPackage.u
+```
+
+You can also run it it a `*.bat` file, like this:
+```bat
+Some\Path\UnrealFlagEditor.exe -HeadlessInstructions Some\Path\MyInstrFile.xml -Package Some\Path\MyPackage.u
+
+@echo off
+
+echo.
+if %ERRORLEVEL% NEQ 0 (
+	echo The tool was unsuccessful...
+) else (
+	echo The tool was successful!
+)
+
+pause
+```
 
 # A list of flag identifiers
 ***TODO...***
