@@ -57,7 +57,7 @@ Some\Path\UnrealFlagEditor.exe -HeadlessInstructions Some\Path\MyInstrFile.xml -
 You can also put this command in a `*.bat` file, so you can easily run this again later.
 
 ### A more complex `*.bat` setup
-Additionally, you can also chain these flag changes it with other commands, for example:
+Additionally, you can also chain these flag changes with the compilation of your mod's scripts. UELib can load packages quite quickly, even those as large as, or even larger than `Engine.u`, so this will barely influence the time it takes to compile:
 ```bat
 @echo off
 
