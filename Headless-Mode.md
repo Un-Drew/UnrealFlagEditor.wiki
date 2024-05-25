@@ -54,20 +54,33 @@ Great, so we have an instruction file, but now we need to run it! In order to st
 ```bat
 Some\Path\UnrealFlagEditor.exe -HeadlessInstructions Some\Path\MyInstrFile.xml -Package Some\Path\MyPackage.u
 ```
+You can also put this command in a `*.bat` file, so you can easily run this again later.
 
-You can also put it in a `*.bat` file, so you can run it later, and chain it with other commands:
+### A more complex `*.bat` setup
+Additionally, you can also chain these flag changes it with other commands, for example:
 ```bat
-Some\Path\UnrealFlagEditor.exe -HeadlessInstructions Some\Path\MyInstrFile.xml -Package Some\Path\MyPackage.u
-
 @echo off
 
-:: Display whether the last command was successful or not. 0 - successful, Anything else - error
-echo.
+:: Run some flag instructions.
+Some\Path\UnrealFlagEditor.exe -HeadlessInstructions Some\Path\MyInstrFile_Do.xml -Package Some\Path\MyPackage.u
+
+:: If applying failed, exit out early with the error.
 if %ERRORLEVEL% NEQ 0 (
-	echo The tool was not successful...
-) else (
-	echo The tool was successful!
+	echo Applying flag changes failed.
+	exit /b %ERRORLEVEL%
+)
+
+[INSERT YOUR COMPILE COMMAND HERE!]
+
+:: Now that the scripts finished compiling, run a copy of the flag instructions, but which undo the applied changes.
+Some\Path\UnrealFlagEditor.exe -HeadlessInstructions Some\Path\MyInstrFile_Undo.xml -Package Some\Path\MyPackage.u
+
+:: If undoing failed, exit out with the error.
+if %ERRORLEVEL% NEQ 0 (
+	echo Undoing flag changes failed.
+	exit /b %ERRORLEVEL%
 )
 
 pause
 ```
+Note the `pause` at the end, which will ask the user to press a key before closing the `*.bat` file. Depending on your use-case, this may or may not be necessary if you want to see the results before the CMD window closes.
